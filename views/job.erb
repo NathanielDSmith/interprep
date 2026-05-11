@@ -1,0 +1,99 @@
+<div class="job-header">
+  <div class="job-header-left">
+    <a href="/" class="back-link">← All jobs</a>
+    <h1><%= @job['company'] %> <span class="role-label"><%= @job['role'] %></span></h1>
+  </div>
+  <div class="job-header-right">
+    <div class="interview-date-wrap">
+      <div class="countdown-badge" id="countdown-badge" hidden>--</div>
+      <input type="datetime-local" id="interview-date-input" class="interview-date-input"
+        value="<%= @job['interview_at'] %>"
+        title="Edit interview date"
+        onchange="updateInterviewDate(this.value)" />
+    </div>
+    <form action="/jobs/<%= @job['id'] %>" method="post" onsubmit="return confirm('Delete this job?')">
+      <input type="hidden" name="_method" value="DELETE" />
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="checklist">Checklist</button>
+  <button class="tab" data-tab="topics">Topics</button>
+  <button class="tab" data-tab="keywords">Keywords</button>
+  <button class="tab" data-tab="questions">Questions</button>
+  <button class="tab" data-tab="quiz">Warm-up</button>
+  <button class="tab" data-tab="notes">Notes</button>
+</div>
+
+<script>
+  window.__JOB__ = {
+    id:        <%= @job['id'].to_json %>,
+    checklist: <%= @job['checklist'].to_json %>,
+    topics:    <%= @job['topics'].to_json %>,
+    keywords:  <%= @job['keywords'].to_json %>,
+    questions: <%= @job['questions'].to_json %>,
+    quiz:      <%= @job['quiz'].to_json %>,
+    notes:     <%= @job['notes'].to_json %>
+  };
+</script>
+
+<div class="tab-panel active" id="tab-checklist">
+  <div class="checklist-layout">
+    <div class="checklist-sidebar">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 36 36" class="donut-svg">
+          <circle class="donut-bg" cx="18" cy="18" r="15.9" fill="none" stroke-width="2.5"/>
+          <circle class="donut-ring" cx="18" cy="18" r="15.9" fill="none" stroke-width="2.5"
+            stroke-dasharray="0 100" stroke-linecap="round" id="donut-ring"/>
+        </svg>
+        <span class="donut-label" id="donut-label">0%</span>
+      </div>
+      <span class="donut-stat" id="donut-stat"></span>
+    </div>
+    <div class="checklist-main">
+      <div class="panel-toolbar">
+        <button class="btn btn-sm" onclick="addCheckItem()">+ Add item</button>
+      </div>
+      <div id="checklist-list" class="item-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-panel" id="tab-topics">
+  <div class="panel-toolbar">
+    <button class="btn btn-sm" onclick="addTopic()">+ Add topic</button>
+  </div>
+  <div id="topics-list" class="item-list"></div>
+</div>
+
+<div class="tab-panel" id="tab-keywords">
+  <div class="panel-toolbar">
+    <button class="btn btn-sm" onclick="addKeyword()">+ Add keyword</button>
+  </div>
+  <div id="keywords-list" class="item-list"></div>
+</div>
+
+<div class="tab-panel" id="tab-questions">
+  <div class="panel-toolbar">
+    <button class="btn btn-sm" onclick="addQuestion()">+ Add question</button>
+  </div>
+  <div id="questions-list" class="item-list"></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+  <div class="panel-toolbar">
+    <div class="quiz-score" id="quiz-score"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Reset</button>
+      <button class="btn btn-sm" onclick="addQuizQuestion()">+ Add question</button>
+    </div>
+  </div>
+  <div id="quiz-list" class="item-list"></div>
+</div>
+
+<div class="tab-panel" id="tab-notes">
+  <textarea id="notes-area" class="notes-area" placeholder="Paste the job description, company research, anything you want to remember..."></textarea>
+  <span class="notes-status" id="notes-status"></span>
+</div>

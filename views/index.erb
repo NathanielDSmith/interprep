@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h1>Your Jobs</h1>
+  <p class="sub"><%= @jobs.empty? ? 'No jobs yet — add one to get started.' : "#{@jobs.length} job#{@jobs.length == 1 ? '' : 's'} tracked" %></p>
+</div>
+
+<% if @jobs.empty? %>
+  <div class="empty-state">
+    <p>No interviews lined up yet.</p>
+    <a href="/jobs/new" class="btn">+ Add your first job</a>
+  </div>
+<% else %>
+  <div class="job-grid">
+    <% @jobs.each do |job| %>
+      <a href="/jobs/<%= job['id'] %>" class="job-card">
+        <div class="job-card-top">
+          <div class="job-avatar"><%= job['company'][0].upcase %></div>
+          <div>
+            <div class="job-company"><%= job['company'] %></div>
+            <div class="job-role"><%= job['role'] %></div>
+          </div>
+        </div>
+        <% if job['interview_at'] && !job['interview_at'].empty? %>
+          <div class="job-date" data-date="<%= job['interview_at'] %>">
+            <%= job['interview_at'] %>
+          </div>
+        <% end %>
+        <div class="job-stats">
+          <span><%= job['checklist'].count { |c| c['done'] } %>/<%= job['checklist'].length %> checks</span>
+          <span><%= job['topics'].length %> topics</span>
+          <span><%= job['keywords'].length %> keywords</span>
+        </div>
+      </a>
+    <% end %>
+  </div>
+<% end %>
