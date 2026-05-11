@@ -443,7 +443,7 @@
       .replace(/>/g, '&gt;')
   }
 
-  // ── Public API (required by inline handlers) ───────────────────────────────
+  // ── Public API ────────────────────────────────────────────────────────────
 
   window.addCheckItem       = addCheckItem
   window.addTopic           = addTopic
